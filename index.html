@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level Up with Claude Co-work</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <!-- Bodoni Moda: editorial display font. DM Sans: clean, readable body. -->
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
     <style>
 
 /* ============================================
@@ -731,6 +730,24 @@ em.styled {
     border-radius: 3px;
 }
 
+.export-btn {
+    position: fixed;
+    bottom: clamp(10px, 1.5vw, 18px);
+    right: clamp(10px, 1.5vw, 18px);
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-family: var(--font-body);
+    font-size: var(--small-size);
+    cursor: pointer;
+    z-index: 999;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+.export-btn:hover { background: rgba(255,255,255,0.2); color: white; }
+
 .edit-banner {
     position: fixed;
     top: 14px; left: 50%;
@@ -819,11 +836,12 @@ em.styled {
 <body>
 
 <!-- === GLOBAL UI === -->
-<div class="progress-bar" id="progressBar"></div>
-<nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+<div class="progress-bar" id="progressBar" style="width: 25%;"></div>
+<nav class="nav-dots" id="navDots" aria-label="Slide navigation"><div class="nav-dot" aria-label="Go to slide 1"></div><div class="nav-dot" aria-label="Go to slide 2"></div><div class="nav-dot active" aria-label="Go to slide 3"></div><div class="nav-dot" aria-label="Go to slide 4"></div><div class="nav-dot" aria-label="Go to slide 5"></div><div class="nav-dot" aria-label="Go to slide 6"></div><div class="nav-dot" aria-label="Go to slide 7"></div><div class="nav-dot" aria-label="Go to slide 8"></div><div class="nav-dot" aria-label="Go to slide 9"></div><div class="nav-dot" aria-label="Go to slide 10"></div><div class="nav-dot" aria-label="Go to slide 11"></div><div class="nav-dot" aria-label="Go to slide 12"></div></nav>
 <p class="kb-hint" aria-hidden="true">↑ ↓ arrow keys · scroll · swipe</p>
 
 <!-- Inline edit toggle (revealed by hovering top-left corner or pressing E) -->
+<button class="export-btn" id="exportBtn" title="Download your edited version">⬇ Export</button>
 <div class="edit-hotzone" id="editHotzone" role="button" aria-label="Edit mode hotzone"></div>
 <button class="edit-toggle" id="editToggle" title="Toggle edit mode (E key)">✏️</button>
 <div class="edit-banner" id="editBanner" role="status">Edit mode — click any text · Ctrl+S to save</div>
@@ -832,7 +850,7 @@ em.styled {
 <!-- ===================================================
      SLIDE 1: TITLE
      =================================================== -->
-<section class="slide slide-title-page" data-index="0" aria-label="Title slide">
+<section class="slide slide-title-page visible" data-index="0" aria-label="Title slide">
     <div class="paper-card">
         <div class="card-body">
             <p class="eyebrow reveal">A quick guide for the team</p>
@@ -847,7 +865,7 @@ em.styled {
             </p>
             <p class="tagline reveal">10 minutes to read. Hours saved every week.</p>
         </div>
-        <div class="slide-num">1 / 12</div>
+        <div class="slide-num">1 / 11</div>
     </div>
 </section>
 
@@ -855,7 +873,7 @@ em.styled {
 <!-- ===================================================
      SLIDE 2: RELATABLE HOOK
      =================================================== -->
-<section class="slide" data-index="1" aria-label="The problem with Claude Chat">
+<section class="slide visible" data-index="1" aria-label="The problem with Claude Chat">
     <div class="paper-card">
         <span class="badge badge-intro">The Problem</span>
         <div class="card-body">
@@ -871,7 +889,7 @@ em.styled {
                 <strong>There's a better way.</strong> Claude Co-work does the work <em>and</em> remembers you — because it works inside a folder on your laptop, not just in a chat window.
             </div>
         </div>
-        <div class="slide-num">2 / 12</div>
+        <div class="slide-num">2 / 11</div>
     </div>
 </section>
 
@@ -879,7 +897,7 @@ em.styled {
 <!-- ===================================================
      SLIDE 3: CHAT VS CO-WORK
      =================================================== -->
-<section class="slide" data-index="2" aria-label="Chat vs Co-work comparison">
+<section class="slide visible" data-index="2" aria-label="Chat vs Co-work comparison">
     <div class="paper-card">
         <span class="badge badge-intro">The Upgrade</span>
         <div class="card-body">
@@ -887,21 +905,21 @@ em.styled {
             <div class="compare-grid reveal">
                 <div class="compare-col">
                     <h3>Claude Chat</h3>
-                    <div class="compare-row"><span class="ico">😐</span><span>Gives you text back — you do the rest</span></div>
+                    <div class="compare-row"><span class="ico">😐</span><span>Gives you text back, you do the rest</span></div>
                     <div class="compare-row"><span class="ico">😐</span><span>Forgets you after every chat</span></div>
                     <div class="compare-row"><span class="ico">😐</span><span>20-file limit, 30 MB max per file</span></div>
-                    <div class="compare-row"><span class="ico">😐</span><span>Hit the context limit — conversation compresses and loses details</span></div>
+                    <div class="compare-row"><span class="ico">😐</span><span>Hit the context limit, conversation compresses and loses details</span></div>
                 </div>
                 <div class="compare-col win">
                     <h3>Claude Co-work</h3>
                     <div class="compare-row"><span class="ico">✅</span><span>Creates real files directly on your laptop</span></div>
-                    <div class="compare-row"><span class="ico">✅</span><span>Remembers you across sessions — no more fixing the same mistake twice</span></div>
-                    <div class="compare-row"><span class="ico">✅</span><span>Larger context window — handles long projects without losing your work</span></div>
-                    <div class="compare-row"><span class="ico">✅</span><span>Prompts can be outcome-based: "deliver this file" not "here's how to do it"</span></div>
+                    <div class="compare-row"><span class="ico">✅</span><span>Remembers you across sessions, no more fixing the same mistake twice</span></div>
+                    <div class="compare-row"><span class="ico">✅</span><span>No need to upload files, it can read your local files</span></div>
+                    <div class="compare-row"><span class="ico">✅</span><span>Can log your progress as you go</span></div>
                 </div>
             </div>
         </div>
-        <div class="slide-num">3 / 12</div>
+        <div class="slide-num">3 / 11</div>
     </div>
 </section>
 
@@ -923,19 +941,19 @@ em.styled {
                 <div class="power-card">
                     <span class="power-icon">🧠</span>
                     <h3>Remembers you</h3>
-                    <p>Saves your preferences to a file. Gets better every session — like a colleague who actually takes notes.</p>
+                    <p>Saves your preferences to a file. Gets better every session, like a buddy who actually takes notes.</p>
                 </div>
                 <div class="power-card">
                     <span class="power-icon">🔌</span>
                     <h3>Connects your tools</h3>
-                    <p>Gmail, Google Drive, Notion — Co-work reads from them and works inside them.</p>
+                    <p>Gmail, Google Drive, Notion, Co-work reads from them and works inside them.</p>
                 </div>
             </div>
             <div class="callout teal reveal">
-                <strong>The shift in how you prompt:</strong> Don't say "write me a brief." Say "here's my project folder — produce the brief and save it to outputs/."
+                <strong>The shift in how you prompt:</strong> Don't say "write me a brief." Say "here's my project folder, read the [reference file] and produce the brief and save it to [project context]."
             </div>
         </div>
-        <div class="slide-num">4 / 12</div>
+        <div class="slide-num">4 / 11</div>
     </div>
 </section>
 
@@ -957,13 +975,13 @@ em.styled {
                 When you open a folder in Co-work, it becomes Co-work's entire world for that session. Everything it reads, writes, and remembers lives inside that folder.
             </p>
             <p class="body-text reveal">
-                Working on a client report? Open that folder. Starting a new campaign brief? Different folder. Switch projects — switch folders. That's it.
+                Working on a client report? Open that folder. Starting a new project brief? Different folder. Switch projects, switch folders. That's it.
             </p>
             <div class="callout teal reveal">
-                Start every session: <strong>"Read progress.md and let's pick up where we left off"</strong> — context loads instantly, no re-explaining.
+                Start every session: <strong>"Read progress.md and let's pick up where we left off",&nbsp;</strong>context loads instantly, no re-explaining.
             </div>
         </div>
-        <div class="slide-num">5 / 12</div>
+        <div class="slide-num">5 / 11</div>
     </div>
 </section>
 
@@ -986,7 +1004,7 @@ em.styled {
                 <div class="fl" style="padding-left:1em"><span class="fl-tree">└</span><span class="fl-icon">📁</span><span class="fl-name">outputs/</span><span class="fl-desc">&nbsp; ← finished files land here</span></div>
             </div>
         </div>
-        <div class="slide-num">6 / 12</div>
+        <div class="slide-num">6 / 11</div>
     </div>
 </section>
 
@@ -1000,7 +1018,7 @@ em.styled {
         <div class="card-body">
             <h2 class="reveal">CLAUDE.md: your instruction manual</h2>
             <p class="body-text reveal" style="margin-bottom: clamp(0.5rem, 1.5vh, 0.8rem);">
-                Think of it as the onboarding doc you'd write for a new staff member. Claude reads it every session — you never repeat yourself.
+                Think of it as the onboarding doc you'd write for a new team member. Claude reads it <b>every session,</b>&nbsp;you never repeat yourself.
             </p>
             <div class="mini-grid reveal">
                 <div class="mini-card">
@@ -1021,11 +1039,11 @@ em.styled {
                 <div class="mini-card">
                     <span class="mc-icon">🚫</span>
                     <h4>Non-negotiables</h4>
-                    <p>Things Claude should never do in this project</p>
+                    <p>Things Claude should never do in this project, like&nbsp;<span style="font-size: 13.12px;">"Before deleting, overwriting, or renaming any existing file, show me what will change and wait for confirmation."</span></p>
                 </div>
             </div>
         </div>
-        <div class="slide-num">7 / 12</div>
+        <div class="slide-num">7 / 11</div>
     </div>
 </section>
 
@@ -1043,14 +1061,14 @@ em.styled {
                     <span class="tip-n">1</span>
                     <div class="tip-body">
                         <h4>Put examples in</h4>
-                        <p>Drop a finished output into examples/. Claude matches the quality of what you show it — one good example beats a long prompt every time.</p>
+                        <p>Drop a finished output into examples/. Claude matches the quality of what you show it, one good example beats a long prompt every time.</p>
                     </div>
                 </div>
                 <div class="tip-row reveal stagger-2" style="--tip-accent: var(--lavender)">
                     <span class="tip-n">2</span>
                     <div class="tip-body">
                         <h4>Use progress.md as a handover note</h4>
-                        <p>End of session: "save what we did to progress.md." Start of next session: "read progress.md." Context loaded instantly — no re-explaining.</p>
+                        <p>End of session: "save what we did to progress.md." Start of next session: "read progress.md." Context loaded instantly, no re-explaining.</p>
                     </div>
                 </div>
                 <div class="tip-row reveal stagger-3" style="--tip-accent: var(--lavender)">
@@ -1062,7 +1080,7 @@ em.styled {
                 </div>
             </div>
         </div>
-        <div class="slide-num">8 / 12</div>
+        <div class="slide-num">8 / 11</div>
     </div>
 </section>
 
@@ -1080,19 +1098,19 @@ em.styled {
                     <span class="tip-n">4</span>
                     <div class="tip-body">
                         <h4>Keep your rules in CLAUDE.md</h4>
-                        <p>Your role, your client, your tone, your non-negotiables. Claude reads this every session. You never repeat yourself — this is what makes Co-work feel "trained on you" over time.</p>
+                        <p>Your role, your client, your tone, your non-negotiables. Claude reads this every session. You never repeat yourself, this is what makes Co-work feel "trained on you" over time.</p>
                     </div>
                 </div>
                 <div class="tip-row reveal stagger-2" style="--tip-accent: var(--coral)">
                     <span class="tip-n">5</span>
                     <div class="tip-body">
                         <h4>Never let Claude check its own work</h4>
-                        <p>Claude always grades itself 10/10. Open a fresh second chat, paste the output, ask "what's wrong with this?" — it will always find things the first chat missed.</p>
+                        <p>Claude always grades itself 10/10. Open a fresh second chat, paste the output, ask "help me to review this" It will always find things the first chat missed.</p>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="slide-num">9 / 12</div>
+        <div class="slide-num">9 / 11</div>
     </div>
 </section>
 
@@ -1117,7 +1135,7 @@ em.styled {
                     <div class="step-circle">2</div>
                     <div class="step-text">
                         <strong>Create a folder for one project you already work on</strong>
-                        <span>Pick something repetitive — a weekly report, a client brief, a deliverable you rebuild every time</span>
+                        <span>Pick something repetitive, a weekly report, a client brief, a deliverable you rebuild every time</span>
                     </div>
                 </div>
                 <div class="step-row">
@@ -1131,12 +1149,12 @@ em.styled {
                     <div class="step-circle">4</div>
                     <div class="step-text">
                         <strong>Open the folder in Co-work and say:</strong>
-                        <span>"Read CLAUDE.md and let's get started" — that's literally it</span>
+                        <span>"Read CLAUDE.md and let's get started", that's literally it</span>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="slide-num">10 / 12</div>
+        <div class="slide-num">10 / 11</div>
     </div>
 </section>
 
@@ -1159,7 +1177,7 @@ em.styled {
                 Any questions? Drop them in the Slack thread 👇
             </div>
         </div>
-        <div class="slide-num">11 / 12</div>
+        <div class="slide-num">11 / 11</div>
     </div>
 </section>
 
@@ -1471,9 +1489,32 @@ document.getElementById('copyPromptBtn').addEventListener('click', function() {
     });
 });
 
+/* ============================================
+   EXPORT BUTTON
+   Bakes localStorage edits into the HTML file
+   and downloads a clean copy ready to push
+   ============================================ */
+document.getElementById('exportBtn').addEventListener('click', function() {
+    // Remove contenteditable from all elements before export
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+        el.removeAttribute('contenteditable');
+    });
+
+    // Serialize the full current DOM (edits baked in)
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'claude-cowork-slides.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+});
+
 /* === INIT === */
 const presentation = new SlidePresentation();
 const editor       = new InlineEditor();
 </script>
-</body>
-</html>
+
+
+</body></html>
