@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Up with Claude Co-work</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Bodoni Moda: editorial display font. DM Sans: clean, readable body. -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <style>
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Warm editorial — calm, focused, approachable
+   ============================================ */
+:root {
+    --bg-outer:         #1c1b18;
+    --bg-page:          #faf8f4;
+    --text-primary:     #1a1917;
+    --text-secondary:   #635e58;
+    --text-muted:       #9a9590;
+
+    /* Section accent colors */
+    --coral:            #e07055;
+    --teal:             #38a88a;
+    --lavender:         #8878c2;
+    --amber:            #c9963e;
+    --slate:            #5a7a8c;
+
+    /* Typography */
+    --font-display:     'Bodoni Moda', Georgia, serif;
+    --font-body:        'DM Sans', system-ui, sans-serif;
+
+    /* Layout */
+    --radius:           18px;
+    --card-shadow:      0 6px 48px rgba(0,0,0,0.35), 0 1px 4px rgba(0,0,0,0.18);
+
+    /* Animation easing */
+    --ease-expo:        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ============================================
+   VIEWPORT BASE STYLES (mandatory)
+   Copied verbatim from viewport-base.css
+   ============================================ */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+}
+
+:root {
+    --title-size:    clamp(1.6rem, 5vw, 4rem);
+    --h2-size:       clamp(1.2rem, 3.2vw, 2.4rem);
+    --h3-size:       clamp(0.95rem, 2.2vw, 1.6rem);
+    --body-size:     clamp(0.75rem, 1.4vw, 1.05rem);
+    --small-size:    clamp(0.62rem, 0.9vw, 0.82rem);
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap:   clamp(0.5rem, 2vw, 2rem);
+    --element-gap:   clamp(0.25rem, 1vw, 0.8rem);
+}
+
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+.feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 0.8rem); }
+.feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.4; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap:   clamp(0.4rem, 1.5vw, 1rem);
+        --title-size:    clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size:       clamp(1rem, 3vw, 1.75rem);
+    }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap:   clamp(0.3rem, 1vw, 0.75rem);
+        --title-size:    clamp(1.1rem, 4vw, 2rem);
+        --body-size:     clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size:    clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size:       clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size:     clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+    html { scroll-behavior: auto; }
+}
+
+/* ============================================
+   BODY + SLIDE WRAPPER
+   ============================================ */
+body {
+    font-family: var(--font-body);
+    background: var(--bg-outer);
+    color: var(--text-primary);
+}
+
+/* Each slide: dark outer wrapper, centered paper card inside */
+.slide {
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-outer);
+}
+
+/* ============================================
+   PAPER CARD — the warm cream container
+   Inspired by Notebook Tabs aesthetic
+   ============================================ */
+.paper-card {
+    background: var(--bg-page);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    width:  min(92vw, 940px);
+    height: min(86vh, 640px);
+    height: min(86dvh, 640px);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Left-margin dotted line (notebook feel) */
+.paper-card::before {
+    content: '';
+    position: absolute;
+    left: clamp(30px, 5vw, 50px);
+    top: 0; bottom: 0;
+    width: 1px;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(180, 170, 155, 0.35) 0px,
+        rgba(180, 170, 155, 0.35) 3px,
+        transparent 3px,
+        transparent 10px
+    );
+    z-index: 0;
+}
+
+/* Card body: main content area */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.25rem, 3.5vw, 2.5rem)
+             clamp(1.5rem, 4vw, 2.75rem)
+             clamp(1rem, 3vw, 2rem)
+             clamp(3.5rem, 8vw, 5.5rem);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   SECTION BADGE — coloured pill top-right
+   ============================================ */
+.badge {
+    position: absolute;
+    top: clamp(10px, 1.5vw, 16px);
+    right: clamp(10px, 1.5vw, 16px);
+    font-family: var(--font-body);
+    font-size: var(--small-size);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #fff;
+    z-index: 2;
+}
+.badge-intro  { background: var(--coral); }
+.badge-setup  { background: var(--teal); }
+.badge-tips   { background: var(--lavender); }
+.badge-start  { background: var(--amber); }
+
+/* ============================================
+   ANIMATIONS — gentle staggered reveal
+   ============================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+}
+.slide.visible .reveal                  { opacity: 1; transform: translateY(0); }
+.slide.visible .reveal:nth-child(1)     { transition-delay: 0.05s; }
+.slide.visible .reveal:nth-child(2)     { transition-delay: 0.15s; }
+.slide.visible .reveal:nth-child(3)     { transition-delay: 0.25s; }
+.slide.visible .reveal:nth-child(4)     { transition-delay: 0.35s; }
+.slide.visible .reveal:nth-child(5)     { transition-delay: 0.45s; }
+.slide.visible .reveal:nth-child(6)     { transition-delay: 0.52s; }
+
+/* Delay override for nested items (tips, steps, etc.) */
+.stagger-1 { transition-delay: 0.1s !important; }
+.stagger-2 { transition-delay: 0.2s !important; }
+.stagger-3 { transition-delay: 0.3s !important; }
+.stagger-4 { transition-delay: 0.4s !important; }
+.stagger-5 { transition-delay: 0.5s !important; }
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--small-size);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: clamp(0.3rem, 0.8vw, 0.6rem);
+}
+
+.slide-title {
+    font-family: var(--font-display);
+    font-size: var(--title-size);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: clamp(0.4rem, 1vw, 0.8rem);
+}
+
+h2 {
+    font-family: var(--font-display);
+    font-size: var(--h2-size);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: clamp(0.6rem, 1.5vw, 1.2rem);
+}
+
+.accent-coral  { color: var(--coral); }
+.accent-teal   { color: var(--teal); }
+.accent-lav    { color: var(--lavender); }
+.accent-amber  { color: var(--amber); }
+
+em.styled {
+    font-style: italic;
+    font-family: var(--font-display);
+}
+
+/* Horizontal rule accent */
+.accent-rule {
+    width: clamp(32px, 6vw, 60px);
+    height: 2px;
+    border-radius: 2px;
+    margin: clamp(0.4rem, 1vw, 0.75rem) 0;
+}
+
+/* ============================================
+   SLIDE NUMBER
+   ============================================ */
+.slide-num {
+    position: absolute;
+    bottom: clamp(10px, 1.5vw, 16px);
+    right: clamp(14px, 2.5vw, 22px);
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    z-index: 2;
+}
+
+/* ============================================
+   SLIDE 1: TITLE — centered, no margin line
+   ============================================ */
+.slide-title-page .paper-card::before { display: none; }
+.slide-title-page .card-body {
+    align-items: center;
+    text-align: center;
+    padding-left: clamp(1.5rem, 4vw, 2.75rem);
+}
+.subtitle-line {
+    font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: clamp(0.5rem, 1.2vw, 0.9rem);
+}
+.tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--body-size);
+    color: var(--text-muted);
+}
+
+/* ============================================
+   SLIDE 2: CALLOUT BOX
+   ============================================ */
+.callout {
+    background: rgba(224, 112, 85, 0.07);
+    border: 1.5px solid rgba(224, 112, 85, 0.25);
+    border-radius: 10px;
+    padding: clamp(0.5rem, 1.2vw, 0.75rem) clamp(0.75rem, 1.8vw, 1rem);
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    margin-top: clamp(0.5rem, 1.5vh, 0.8rem);
+    line-height: 1.5;
+}
+.callout strong { color: var(--coral); font-weight: 600; }
+
+.callout.teal {
+    background: rgba(56, 168, 138, 0.07);
+    border-color: rgba(56, 168, 138, 0.25);
+}
+.callout.teal strong { color: var(--teal); }
+
+/* Bullet list */
+.blist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.35rem, 0.9vh, 0.65rem);
+    margin-bottom: clamp(0.4rem, 1.2vh, 0.75rem);
+}
+.blist li {
+    font-size: var(--body-size);
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding-left: clamp(1.1rem, 1.8vw, 1.5rem);
+    position: relative;
+}
+.blist li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   SLIDE 3: COMPARISON GRID
+   ============================================ */
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.5rem, 1.2vw, 0.9rem);
+}
+.compare-col {
+    background: rgba(0,0,0,0.03);
+    border-radius: 12px;
+    padding: clamp(0.6rem, 1.5vw, 1.1rem);
+}
+.compare-col.win {
+    background: rgba(56, 168, 138, 0.07);
+    border: 1.5px solid rgba(56, 168, 138, 0.3);
+}
+.compare-col h3 {
+    font-family: var(--font-display);
+    font-size: var(--h3-size);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: clamp(0.4rem, 1vw, 0.6rem);
+}
+.compare-col.win h3 { color: var(--teal); }
+.compare-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.35rem, 0.7vw, 0.55rem);
+    margin-bottom: clamp(0.25rem, 0.6vh, 0.4rem);
+}
+.compare-row .ico { font-size: var(--body-size); line-height: 1.5; flex-shrink: 0; }
+.compare-row span { font-size: var(--body-size); color: var(--text-secondary); line-height: 1.4; }
+
+/* ============================================
+   SLIDE 4: POWERS GRID
+   ============================================ */
+.powers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.5rem, 1.2vw, 0.9rem);
+    margin-bottom: clamp(0.4rem, 1.2vh, 0.75rem);
+}
+.power-card {
+    background: rgba(0,0,0,0.03);
+    border-radius: 12px;
+    padding: clamp(0.6rem, 1.5vw, 1rem);
+    text-align: center;
+}
+.power-icon {
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    display: block;
+    margin-bottom: clamp(0.3rem, 0.8vw, 0.55rem);
+}
+.power-card h3 {
+    font-size: var(--body-size);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+    font-family: var(--font-body);
+}
+.power-card p {
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* ============================================
+   SLIDE 5: ONE FOLDER — large type + text
+   ============================================ */
+.big-stat {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--teal);
+    opacity: 0.12;
+    position: absolute;
+    right: clamp(1rem, 4vw, 3rem);
+    top: 50%;
+    transform: translateY(-50%);
+    user-select: none;
+    pointer-events: none;
+}
+.body-text {
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: clamp(0.4rem, 1.2vh, 0.75rem);
+}
+
+/* ============================================
+   SLIDE 6: FOLDER ANATOMY — code-style block
+   ============================================ */
+.folder-block {
+    background: #1a1917;
+    border-radius: 10px;
+    padding: clamp(0.7rem, 1.8vw, 1.2rem) clamp(0.9rem, 2.2vw, 1.5rem);
+    overflow: hidden;
+}
+.fl {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(0.4rem, 0.8vw, 0.6rem);
+    margin-bottom: clamp(0.18rem, 0.5vh, 0.3rem);
+    font-family: 'Courier New', monospace;
+    font-size: var(--small-size);
+    line-height: 1.6;
+}
+.fl-tree  { color: #5a5752; flex-shrink: 0; }
+.fl-icon  { color: var(--amber); flex-shrink: 0; }
+.fl-name  { color: #a8d4a8; font-weight: 700; flex-shrink: 0; }
+.fl-desc  { color: #6a8a6a; font-style: italic; }
+.fl-root  { color: #d4cfc8; font-weight: 700; }
+
+/* ============================================
+   SLIDE 7: CLAUDE.MD — 2x2 card grid
+   ============================================ */
+.mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.4rem, 1.2vw, 0.75rem);
+}
+.mini-card {
+    background: rgba(0,0,0,0.03);
+    border-radius: 10px;
+    padding: clamp(0.55rem, 1.4vw, 0.9rem);
+}
+.mc-icon {
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    display: block;
+    margin-bottom: 4px;
+}
+.mini-card h4 {
+    font-size: var(--body-size);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    font-family: var(--font-body);
+}
+.mini-card p {
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* ============================================
+   SLIDES 8-9: TIPS
+   ============================================ */
+.tips-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1.2vh, 0.65rem);
+}
+.tip-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.6rem, 1.3vw, 0.9rem);
+    padding: clamp(0.45rem, 1.2vw, 0.7rem) clamp(0.6rem, 1.5vw, 0.9rem);
+    background: rgba(0,0,0,0.03);
+    border-radius: 10px;
+    border-left: 3px solid var(--tip-accent, var(--lavender));
+}
+.tip-n {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    color: var(--tip-accent, var(--lavender));
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: clamp(1rem, 2vw, 1.5rem);
+    text-align: center;
+}
+.tip-body h4 {
+    font-size: var(--body-size);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    font-family: var(--font-body);
+}
+.tip-body p {
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* ============================================
+   SLIDE 10: HOW TO START — numbered steps
+   ============================================ */
+.steps-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1.2vh, 0.65rem);
+}
+.step-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 1.5vw, 1rem);
+}
+.step-circle {
+    width:  clamp(26px, 3.8vw, 38px);
+    height: clamp(26px, 3.8vw, 38px);
+    border-radius: 50%;
+    background: var(--amber);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--body-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.step-text strong {
+    display: block;
+    font-size: var(--body-size);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+.step-text span {
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* ============================================
+   SLIDE 11: CLOSING — centered
+   ============================================ */
+.slide-closing .paper-card::before { display: none; }
+.slide-closing .card-body {
+    align-items: center;
+    text-align: center;
+    padding-left: clamp(1.5rem, 4vw, 2.75rem);
+}
+.cta-pill {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: var(--body-size);
+    font-weight: 500;
+    padding: clamp(0.5rem, 1.3vw, 0.8rem) clamp(1.2rem, 3vw, 2rem);
+    border-radius: 50px;
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
+}
+.closing-sub {
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    line-height: 1.65;
+    max-width: 460px;
+    margin-top: clamp(0.4rem, 1vw, 0.6rem);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--teal);
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.3s ease;
+    border-radius: 0 2px 2px 0;
+}
+
+/* ============================================
+   NAV DOTS
+   ============================================ */
+.nav-dots {
+    position: fixed;
+    right: clamp(8px, 1.5vw, 18px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 100;
+}
+.nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.nav-dot.active {
+    background: rgba(255,255,255,0.85);
+    transform: scale(1.5);
+}
+
+/* ============================================
+   KEYBOARD HINT
+   ============================================ */
+.kb-hint {
+    position: fixed;
+    bottom: clamp(10px, 1.5vw, 18px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--small-size);
+    color: rgba(255,255,255,0.25);
+    font-family: var(--font-body);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* ============================================
+   INLINE EDIT CONTROLS
+   JS-based hover (CSS ~ sibling selector
+   doesn't work here due to pointer-events)
+   ============================================ */
+.edit-hotzone {
+    position: fixed;
+    top: 0; left: 0;
+    width: 80px; height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+.edit-toggle {
+    position: fixed;
+    top: 14px; left: 14px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.14);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, background 0.2s ease;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.edit-toggle.show,
+.edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--teal); }
+
+[contenteditable="true"] {
+    outline: 2px dashed rgba(56, 168, 138, 0.5);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.edit-banner {
+    position: fixed;
+    top: 14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--teal);
+    color: white;
+    font-size: var(--small-size);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.edit-banner.show { opacity: 1; }
+
+/* ============================================
+   APPENDIX SLIDE
+   ============================================ */
+.badge-appendix { background: var(--slate); }
+
+.prompt-preview {
+    background: #1a1917;
+    border-radius: 10px;
+    padding: clamp(0.7rem, 1.8vw, 1.1rem) clamp(0.9rem, 2.2vw, 1.5rem);
+    position: relative;
+    overflow: hidden;
+    max-height: clamp(160px, 28vh, 220px);
+}
+.prompt-preview::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50px;
+    background: linear-gradient(transparent, #1a1917);
+    pointer-events: none;
+}
+.prompt-lines {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.25rem, 0.6vh, 0.4rem);
+}
+.prompt-lines p {
+    font-family: 'Courier New', monospace;
+    font-size: var(--small-size);
+    color: #c8c4bc;
+    line-height: 1.5;
+    margin: 0;
+}
+.prompt-lines p.dim { color: #6a6560; }
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: clamp(0.6rem, 1.5vh, 1rem);
+    padding: clamp(0.45rem, 1.2vw, 0.7rem) clamp(1rem, 2.5vw, 1.5rem);
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+.copy-btn:hover { background: #2e9478; }
+.copy-btn:active { transform: scale(0.97); }
+.copy-btn.copied { background: #4a9e6a; }
+
+/* Mobile: stack compare/powers columns */
+@media (max-width: 620px) {
+    .compare-grid,
+    .powers-grid,
+    .mini-grid { grid-template-columns: 1fr; }
+    .paper-card::before { display: none; }
+    .big-stat { display: none; }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === GLOBAL UI === -->
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+<p class="kb-hint" aria-hidden="true">↑ ↓ arrow keys · scroll · swipe</p>
+
+<!-- Inline edit toggle (revealed by hovering top-left corner or pressing E) -->
+<div class="edit-hotzone" id="editHotzone" role="button" aria-label="Edit mode hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Toggle edit mode (E key)">✏️</button>
+<div class="edit-banner" id="editBanner" role="status">Edit mode — click any text · Ctrl+S to save</div>
+
+
+<!-- ===================================================
+     SLIDE 1: TITLE
+     =================================================== -->
+<section class="slide slide-title-page" data-index="0" aria-label="Title slide">
+    <div class="paper-card">
+        <div class="card-body">
+            <p class="eyebrow reveal">A quick guide for the team</p>
+            <h1 class="slide-title reveal">
+                Level Up Your<br>
+                <em class="styled accent-coral">Claude</em>
+            </h1>
+            <div class="accent-rule reveal" style="background: var(--coral);"></div>
+            <p class="subtitle-line reveal">
+                From Claude Chat to Co-work:<br>
+                the upgrade that actually sticks
+            </p>
+            <p class="tagline reveal">10 minutes to read. Hours saved every week.</p>
+        </div>
+        <div class="slide-num">1 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 2: RELATABLE HOOK
+     =================================================== -->
+<section class="slide" data-index="1" aria-label="The problem with Claude Chat">
+    <div class="paper-card">
+        <span class="badge badge-intro">The Problem</span>
+        <div class="card-body">
+            <h2 class="reveal">Sound familiar?</h2>
+            <ul class="blist">
+                <li class="reveal stagger-1">You ask Claude, get a good answer, then copy it out and reformat it yourself</li>
+                <li class="reveal stagger-2">You correct a mistake. Next session: same mistake. No memory, no improvement.</li>
+                <li class="reveal stagger-3">You hit the context limit mid-project. It compresses your conversation and loses the details.</li>
+                <li class="reveal stagger-4">You start a new chat. Claude has no idea who you are or what you've been working on.</li>
+                <li class="reveal stagger-5">You re-explain everything from scratch. Again. 😅</li>
+            </ul>
+            <div class="callout reveal" style="transition-delay: 0.58s !important;">
+                <strong>There's a better way.</strong> Claude Co-work does the work <em>and</em> remembers you — because it works inside a folder on your laptop, not just in a chat window.
+            </div>
+        </div>
+        <div class="slide-num">2 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 3: CHAT VS CO-WORK
+     =================================================== -->
+<section class="slide" data-index="2" aria-label="Chat vs Co-work comparison">
+    <div class="paper-card">
+        <span class="badge badge-intro">The Upgrade</span>
+        <div class="card-body">
+            <h2 class="reveal">Chat vs Co-work</h2>
+            <div class="compare-grid reveal">
+                <div class="compare-col">
+                    <h3>Claude Chat</h3>
+                    <div class="compare-row"><span class="ico">😐</span><span>Gives you text back — you do the rest</span></div>
+                    <div class="compare-row"><span class="ico">😐</span><span>Forgets you after every chat</span></div>
+                    <div class="compare-row"><span class="ico">😐</span><span>20-file limit, 30 MB max per file</span></div>
+                    <div class="compare-row"><span class="ico">😐</span><span>Hit the context limit — conversation compresses and loses details</span></div>
+                </div>
+                <div class="compare-col win">
+                    <h3>Claude Co-work</h3>
+                    <div class="compare-row"><span class="ico">✅</span><span>Creates real files directly on your laptop</span></div>
+                    <div class="compare-row"><span class="ico">✅</span><span>Remembers you across sessions — no more fixing the same mistake twice</span></div>
+                    <div class="compare-row"><span class="ico">✅</span><span>Larger context window — handles long projects without losing your work</span></div>
+                    <div class="compare-row"><span class="ico">✅</span><span>Prompts can be outcome-based: "deliver this file" not "here's how to do it"</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">3 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 4: THREE SUPERPOWERS
+     =================================================== -->
+<section class="slide" data-index="3" aria-label="Three things that change everything">
+    <div class="paper-card">
+        <span class="badge badge-intro">Why Switch</span>
+        <div class="card-body">
+            <h2 class="reveal">Three things that change everything</h2>
+            <div class="powers-grid reveal">
+                <div class="power-card">
+                    <span class="power-icon">📁</span>
+                    <h3>Works with your files</h3>
+                    <p>Reads, creates, and organises files on your computer. No copy-pasting.</p>
+                </div>
+                <div class="power-card">
+                    <span class="power-icon">🧠</span>
+                    <h3>Remembers you</h3>
+                    <p>Saves your preferences to a file. Gets better every session — like a colleague who actually takes notes.</p>
+                </div>
+                <div class="power-card">
+                    <span class="power-icon">🔌</span>
+                    <h3>Connects your tools</h3>
+                    <p>Gmail, Google Drive, Notion — Co-work reads from them and works inside them.</p>
+                </div>
+            </div>
+            <div class="callout teal reveal">
+                <strong>The shift in how you prompt:</strong> Don't say "write me a brief." Say "here's my project folder — produce the brief and save it to outputs/."
+            </div>
+        </div>
+        <div class="slide-num">4 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 5: ONE FOLDER PER PROJECT
+     =================================================== -->
+<section class="slide" data-index="4" aria-label="The core habit: one folder per project">
+    <div class="paper-card">
+        <span class="badge badge-setup">Setup</span>
+        <div class="card-body">
+            <div class="big-stat" aria-hidden="true">1</div>
+            <p class="eyebrow reveal">The core habit</p>
+            <h2 class="reveal">
+                One folder.<br>
+                <em class="styled accent-teal">One project.</em>
+            </h2>
+            <p class="body-text reveal">
+                When you open a folder in Co-work, it becomes Co-work's entire world for that session. Everything it reads, writes, and remembers lives inside that folder.
+            </p>
+            <p class="body-text reveal">
+                Working on a client report? Open that folder. Starting a new campaign brief? Different folder. Switch projects — switch folders. That's it.
+            </p>
+            <div class="callout teal reveal">
+                Start every session: <strong>"Read progress.md and let's pick up where we left off"</strong> — context loads instantly, no re-explaining.
+            </div>
+        </div>
+        <div class="slide-num">5 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 6: FOLDER ANATOMY
+     =================================================== -->
+<section class="slide" data-index="5" aria-label="What goes in the folder">
+    <div class="paper-card">
+        <span class="badge badge-setup">Setup</span>
+        <div class="card-body">
+            <h2 class="reveal">What goes in the folder</h2>
+            <div class="folder-block reveal">
+                <div class="fl"><span class="fl-icon">📂</span><span class="fl-root">my-project/</span></div>
+                <div class="fl" style="padding-left:1em"><span class="fl-tree">├</span><span class="fl-name">CLAUDE.md</span><span class="fl-desc">&nbsp; ← tell Claude who you are + the rules for this project</span></div>
+                <div class="fl" style="padding-left:1em"><span class="fl-tree">├</span><span class="fl-name">memory.md</span><span class="fl-desc">&nbsp; ← Claude saves your preferences here automatically</span></div>
+                <div class="fl" style="padding-left:1em"><span class="fl-tree">├</span><span class="fl-name">progress.md</span><span class="fl-desc">&nbsp; ← where you left off last session</span></div>
+                <div class="fl" style="padding-left:1em"><span class="fl-tree">├</span><span class="fl-icon">📁</span><span class="fl-name">references/</span><span class="fl-desc">&nbsp; ← docs, briefs, style guides for Claude to read</span></div>
+                <div class="fl" style="padding-left:1em"><span class="fl-tree">├</span><span class="fl-icon">📁</span><span class="fl-name">examples/</span><span class="fl-desc">&nbsp; ← a finished output you're happy with</span></div>
+                <div class="fl" style="padding-left:1em"><span class="fl-tree">└</span><span class="fl-icon">📁</span><span class="fl-name">outputs/</span><span class="fl-desc">&nbsp; ← finished files land here</span></div>
+            </div>
+        </div>
+        <div class="slide-num">6 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 7: CLAUDE.MD — YOUR INSTRUCTION MANUAL
+     =================================================== -->
+<section class="slide" data-index="6" aria-label="CLAUDE.md: your instruction manual">
+    <div class="paper-card">
+        <span class="badge badge-setup">Setup</span>
+        <div class="card-body">
+            <h2 class="reveal">CLAUDE.md: your instruction manual</h2>
+            <p class="body-text reveal" style="margin-bottom: clamp(0.5rem, 1.5vh, 0.8rem);">
+                Think of it as the onboarding doc you'd write for a new staff member. Claude reads it every session — you never repeat yourself.
+            </p>
+            <div class="mini-grid reveal">
+                <div class="mini-card">
+                    <span class="mc-icon">👤</span>
+                    <h4>Who you are</h4>
+                    <p>Your role, your team, what kind of work you do</p>
+                </div>
+                <div class="mini-card">
+                    <span class="mc-icon">🎯</span>
+                    <h4>What this project is</h4>
+                    <p>The context, the client, the goal</p>
+                </div>
+                <div class="mini-card">
+                    <span class="mc-icon">✍️</span>
+                    <h4>Tone and format rules</h4>
+                    <p>Australian English, no jargon, always bullet points</p>
+                </div>
+                <div class="mini-card">
+                    <span class="mc-icon">🚫</span>
+                    <h4>Non-negotiables</h4>
+                    <p>Things Claude should never do in this project</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">7 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 8: TIPS 1–3
+     =================================================== -->
+<section class="slide" data-index="7" aria-label="Three habits that make it stick">
+    <div class="paper-card">
+        <span class="badge badge-tips">Pro Tips</span>
+        <div class="card-body">
+            <h2 class="reveal">Three habits that make it stick</h2>
+            <div class="tips-stack">
+                <div class="tip-row reveal stagger-1" style="--tip-accent: var(--lavender)">
+                    <span class="tip-n">1</span>
+                    <div class="tip-body">
+                        <h4>Put examples in</h4>
+                        <p>Drop a finished output into examples/. Claude matches the quality of what you show it — one good example beats a long prompt every time.</p>
+                    </div>
+                </div>
+                <div class="tip-row reveal stagger-2" style="--tip-accent: var(--lavender)">
+                    <span class="tip-n">2</span>
+                    <div class="tip-body">
+                        <h4>Use progress.md as a handover note</h4>
+                        <p>End of session: "save what we did to progress.md." Start of next session: "read progress.md." Context loaded instantly — no re-explaining.</p>
+                    </div>
+                </div>
+                <div class="tip-row reveal stagger-3" style="--tip-accent: var(--lavender)">
+                    <span class="tip-n">3</span>
+                    <div class="tip-body">
+                        <h4>Let memory.md build up</h4>
+                        <p>When Co-work does something you like, say "remember this preference." It writes to memory.md. Over weeks it learns your style. Never delete this file.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">8 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 9: TIPS 4–5
+     =================================================== -->
+<section class="slide" data-index="8" aria-label="Two more important rules">
+    <div class="paper-card">
+        <span class="badge badge-tips">Pro Tips</span>
+        <div class="card-body">
+            <h2 class="reveal">Two more rules</h2>
+            <div class="tips-stack">
+                <div class="tip-row reveal stagger-1" style="--tip-accent: var(--coral)">
+                    <span class="tip-n">4</span>
+                    <div class="tip-body">
+                        <h4>Keep your rules in CLAUDE.md</h4>
+                        <p>Your role, your client, your tone, your non-negotiables. Claude reads this every session. You never repeat yourself — this is what makes Co-work feel "trained on you" over time.</p>
+                    </div>
+                </div>
+                <div class="tip-row reveal stagger-2" style="--tip-accent: var(--coral)">
+                    <span class="tip-n">5</span>
+                    <div class="tip-body">
+                        <h4>Never let Claude check its own work</h4>
+                        <p>Claude always grades itself 10/10. Open a fresh second chat, paste the output, ask "what's wrong with this?" — it will always find things the first chat missed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">9 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 10: HOW TO START
+     =================================================== -->
+<section class="slide" data-index="9" aria-label="How to start today">
+    <div class="paper-card">
+        <span class="badge badge-start">Get Started</span>
+        <div class="card-body">
+            <h2 class="reveal">How to start today</h2>
+            <div class="steps-stack reveal">
+                <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div class="step-text">
+                        <strong>Download the Claude desktop app</strong>
+                        <span>Go to claude.ai/download — it's the Co-work version</span>
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div class="step-circle">2</div>
+                    <div class="step-text">
+                        <strong>Create a folder for one project you already work on</strong>
+                        <span>Pick something repetitive — a weekly report, a client brief, a deliverable you rebuild every time</span>
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div class="step-circle">3</div>
+                    <div class="step-text">
+                        <strong>Add a CLAUDE.md with a few sentences</strong>
+                        <span>Your role, what this project is, one or two rules you want Claude to always follow</span>
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div class="step-circle">4</div>
+                    <div class="step-text">
+                        <strong>Open the folder in Co-work and say:</strong>
+                        <span>"Read CLAUDE.md and let's get started" — that's literally it</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">10 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 11: CLOSING
+     =================================================== -->
+<section class="slide slide-closing" data-index="10" aria-label="Closing slide">
+    <div class="paper-card">
+        <div class="card-body">
+            <p class="eyebrow reveal">That's it 🎉</p>
+            <h2 class="reveal" style="font-size: var(--title-size); max-width: 480px;">
+                You're 4 steps away from a Claude that actually knows you.
+            </h2>
+            <div class="accent-rule reveal" style="background: var(--teal); margin: clamp(0.5rem, 1.2vw, 0.9rem) auto;"></div>
+            <p class="closing-sub reveal">
+                The more you use it, the better it gets. Pick one project this week and start your first folder.
+            </p>
+            <div class="cta-pill reveal">
+                Any questions? Drop them in the Slack thread 👇
+            </div>
+        </div>
+        <div class="slide-num">11 / 12</div>
+    </div>
+</section>
+
+
+<!-- ===================================================
+     SLIDE 12: APPENDIX — FOLDER SETUP PROMPT
+     =================================================== -->
+<section class="slide" data-index="11" aria-label="Appendix: Folder Setup Prompt">
+    <div class="paper-card">
+        <span class="badge badge-appendix">Appendix</span>
+        <div class="card-body">
+            <p class="eyebrow reveal">Ready-to-use setup prompt</p>
+            <h2 class="reveal" style="margin-bottom: clamp(0.4rem, 1vw, 0.7rem);">Folder Setup Prompt</h2>
+            <p class="body-text reveal" style="margin-bottom: clamp(0.4rem, 1.2vh, 0.7rem);">Open Co-work, point it at a new empty folder, then paste this in. It asks you 3 questions and builds the whole folder structure for you.</p>
+            <div class="prompt-preview reveal">
+                <div class="prompt-lines">
+                    <p>i want to set up this folder as a co-work project. before creating</p>
+                    <p>anything, ask me these 3 questions all at once...</p>
+                    <p>&nbsp;</p>
+                    <p>1. what is this project for?</p>
+                    <p>2. what's your role and what rules should i always follow?</p>
+                    <p>3. are there any topics or files you'll regularly bring in?</p>
+                    <p>&nbsp;</p>
+                    <p class="dim">once i answer → creates CLAUDE.md, memory.md, progress.md,</p>
+                    <p class="dim">references/, examples/, outputs/ ...</p>
+                </div>
+            </div>
+            <button class="copy-btn reveal" id="copyPromptBtn">
+                📋 Copy full prompt
+            </button>
+        </div>
+        <div class="slide-num">12 / 12</div>
+    </div>
+</section>
+
+
+<script>
+/* ============================================
+   SLIDE PRESENTATION CONTROLLER
+   Handles: keyboard, mouse wheel, touch/swipe,
+   progress bar, nav dots, IntersectionObserver
+   ============================================ */
+class SlidePresentation {
+    constructor() {
+        this.slides        = Array.from(document.querySelectorAll('.slide'));
+        this.totalSlides   = this.slides.length;
+        this.currentSlide  = 0;
+        this.isAnimating   = false;
+        this.lastWheelTime = 0;
+
+        this.progressBar = document.getElementById('progressBar');
+        this.navDotsEl   = document.getElementById('navDots');
+        this.dots        = [];
+
+        this.buildNavDots();
+        this.setupIntersectionObserver();
+        this.setupKeyboard();
+        this.setupWheel();
+        this.setupTouch();
+
+        // Trigger first slide on load
+        requestAnimationFrame(() => {
+            this.slides[0].classList.add('visible');
+            this.updateUI(0);
+        });
+    }
+
+    /* Build navigation dots from slide count */
+    buildNavDots() {
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.addEventListener('click', () => this.goTo(i));
+            this.navDotsEl.appendChild(dot);
+            this.dots.push(dot);
+        });
+    }
+
+    /* Add .visible class when slide enters viewport — triggers CSS animations */
+    setupIntersectionObserver() {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        const i = this.slides.indexOf(entry.target);
+                        if (i !== -1) { this.currentSlide = i; this.updateUI(i); }
+                    }
+                });
+            },
+            { threshold: 0.55 }
+        );
+        this.slides.forEach(s => observer.observe(s));
+    }
+
+    /* Move to slide by index */
+    goTo(index) {
+        if (index < 0 || index >= this.totalSlides || this.isAnimating) return;
+        this.isAnimating = true;
+        this.slides[index].scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => { this.isAnimating = false; }, 900);
+    }
+
+    /* Navigate forward (+1) or backward (-1) */
+    navigate(dir) {
+        this.goTo(this.currentSlide + dir);
+    }
+
+    /* Keyboard: arrows, space, page keys */
+    setupKeyboard() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target.getAttribute('contenteditable') === 'true') return;
+            switch (e.key) {
+                case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                    e.preventDefault(); this.navigate(1); break;
+                case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                    e.preventDefault(); this.navigate(-1); break;
+                case 'Home': e.preventDefault(); this.goTo(0); break;
+                case 'End':  e.preventDefault(); this.goTo(this.totalSlides - 1); break;
+            }
+        });
+    }
+
+    /* Mouse wheel with 800ms debounce to avoid over-scrolling */
+    setupWheel() {
+        document.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const now = Date.now();
+            if (now - this.lastWheelTime < 800) return;
+            this.lastWheelTime = now;
+            this.navigate(e.deltaY > 0 ? 1 : -1);
+        }, { passive: false });
+    }
+
+    /* Touch/swipe: vertical swipe > 50px triggers navigation */
+    setupTouch() {
+        let startY = 0, startX = 0;
+        document.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            startX = e.touches[0].clientX;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const dy = startY - e.changedTouches[0].clientY;
+            const dx = startX - e.changedTouches[0].clientX;
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 50) {
+                this.navigate(dy > 0 ? 1 : -1);
+            }
+        }, { passive: true });
+    }
+
+    /* Update progress bar + active nav dot */
+    updateUI(i) {
+        if (this.progressBar) {
+            this.progressBar.style.width = ((i + 1) / this.totalSlides * 100) + '%';
+        }
+        this.dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+}
+
+
+/* ============================================
+   INLINE EDITOR
+   Hover top-left corner (or press E) to reveal
+   the edit toggle button. Click text to edit.
+   Ctrl+S saves to localStorage.
+   ============================================ */
+class InlineEditor {
+    constructor() {
+        this.isActive    = false;
+        this.toggle      = document.getElementById('editToggle');
+        this.hotzone     = document.getElementById('editHotzone');
+        this.banner      = document.getElementById('editBanner');
+        this.hideTimeout = null;
+
+        this.setupHoverReveal();
+        this.setupKeyboard();
+        this.loadSaved();
+    }
+
+    /* Hotzone hover: reveal edit button with 400ms grace period */
+    setupHoverReveal() {
+        const show = () => { clearTimeout(this.hideTimeout); this.toggle.classList.add('show'); };
+        const hide = () => {
+            this.hideTimeout = setTimeout(() => {
+                if (!this.isActive) this.toggle.classList.remove('show');
+            }, 400);
+        };
+
+        this.hotzone.addEventListener('mouseenter', show);
+        this.hotzone.addEventListener('mouseleave', hide);
+        this.toggle.addEventListener('mouseenter', () => clearTimeout(this.hideTimeout));
+        this.toggle.addEventListener('mouseleave', hide);
+
+        /* Click: either the hotzone or the toggle activates edit mode */
+        this.toggle.addEventListener('click', () => this.toggleMode());
+        this.hotzone.addEventListener('click', () => this.toggleMode());
+    }
+
+    /* E key toggles edit mode; Ctrl+S saves */
+    setupKeyboard() {
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+                this.toggleMode();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                if (this.isActive) this.save();
+            }
+        });
+    }
+
+    /* Toggle on/off — make text elements contenteditable */
+    toggleMode() {
+        this.isActive = !this.isActive;
+        this.toggle.classList.toggle('active', this.isActive);
+        this.toggle.classList.add('show');
+        this.banner.classList.toggle('show', this.isActive);
+        this.toggle.textContent = this.isActive ? '✓' : '✏️';
+
+        /* Elements the user can edit */
+        const sel = 'h1, h2, h3, h4, p:not(.kb-hint), li, .step-text strong, .step-text span, .tip-body h4, .tip-body p, .eyebrow, .subtitle-line, .tagline, .body-text, .compare-row span, .power-card h3, .power-card p, .mini-card h4, .mini-card p, .callout';
+        document.querySelectorAll(sel).forEach(el => {
+            el.contentEditable = this.isActive ? 'true' : 'false';
+        });
+
+        if (!this.isActive) {
+            this.save();
+            setTimeout(() => { if (!this.isActive) this.toggle.classList.remove('show'); }, 1200);
+        }
+    }
+
+    /* Save slide HTML to localStorage */
+    save() {
+        const data = {};
+        document.querySelectorAll('.slide').forEach((s, i) => { data[i] = s.innerHTML; });
+        try { localStorage.setItem('cowork-guide-v2', JSON.stringify(data)); } catch(e) {}
+    }
+
+    /* Restore saved edits on load */
+    loadSaved() {
+        try {
+            const saved = localStorage.getItem('cowork-guide-v2');
+            if (!saved) return;
+            const data = JSON.parse(saved);
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                if (data[i]) s.innerHTML = data[i];
+            });
+        } catch(e) {}
+    }
+}
+
+
+/* ============================================
+   COPY PROMPT BUTTON
+   ============================================ */
+const SETUP_PROMPT = `i want to set up this folder as a co-work project. before creating anything, ask me these 3 questions all at once in a single message. wait for my answers before doing any work.
+
+questions:
+1. what is this project for? (e.g. "weekly client reports for ELC" or "campaign brief templates for paid search team")
+2. what's your role and what rules should i always follow? (e.g. "i'm an SEO specialist at a digital marketing agency — always write in australian english, use bullet points, no jargon")
+3. are there any topics, clients, or types of files you'll regularly bring into this folder?
+
+once i have your answers, do all of the following:
+
+1. create CLAUDE.md with these sections:
+- who you are: your role and context from question 2
+- what this project is: a 1-2 sentence description from question 1
+- rules to always follow: pulled from question 2 — tone, format, non-negotiables
+- relevant context: anything useful from question 3
+- end with this line exactly: "at the start of every session, read progress.md and tell me where we left off"
+
+2. create memory.md with exactly this content:
+# Memory
+[co-work saves your preferences here automatically — do not delete this file]
+
+3. create progress.md with exactly this template:
+# Progress
+
+## Last updated
+[today's date]
+
+## Done
+-
+
+## Next
+-
+
+## Blockers
+-
+
+4. create three folders, each with a short README.md inside:
+- references/ — "drop docs, briefs, style guides, and background files here for claude to read"
+- examples/ — "drop a finished output you're happy with here — claude will match this quality"
+- outputs/ — "finished files from claude land here"
+
+5. once everything is created, give me a short summary of what was set up and ask: "is there anything you want me to add or change in CLAUDE.md before we get started?"
+
+one rule that applies to this entire project: before deleting, overwriting, or renaming any existing file, always show me exactly what will change and wait for my confirmation before doing it.`;
+
+document.getElementById('copyPromptBtn').addEventListener('click', function() {
+    navigator.clipboard.writeText(SETUP_PROMPT).then(() => {
+        this.textContent = '✓ Copied!';
+        this.classList.add('copied');
+        setTimeout(() => {
+            this.textContent = '📋 Copy full prompt';
+            this.classList.remove('copied');
+        }, 2000);
+    });
+});
+
+/* === INIT === */
+const presentation = new SlidePresentation();
+const editor       = new InlineEditor();
+</script>
+</body>
+</html>
